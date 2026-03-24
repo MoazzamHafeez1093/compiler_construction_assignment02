@@ -1,0 +1,9 @@
+Transformed Grammar
+------------------------------------------------------------
+Non-Terminals: [Start, First, Second]
+Terminals: [a, b]
+Start Symbol: Start
+Productions:
+  Start -> First Second
+  First -> a | epsilon
+  Second -> b

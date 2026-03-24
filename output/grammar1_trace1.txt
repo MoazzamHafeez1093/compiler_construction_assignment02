@@ -1,0 +1,79 @@
+Parsing: "a b"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | a b $                    | Apply Start -> First Second
+2     | $ Second First                | a b $                    | Apply First -> a
+3     | $ Second a                    | a b $                    | Match a
+4     | $ Second                      | b $                      | Apply Second -> b
+5     | $ b                           | b $                      | Match b
+6     | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED (no errors)
+  No errors detected.
+
+Parse Tree:
+Start
+├── First
+│   └── a
+└── Second
+    └── b
+
+
+Parsing: "b"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | b $                      | Apply Start -> First Second
+2     | $ Second First                | b $                      | Apply First -> epsilon
+3     | $ Second                      | b $                      | Apply Second -> b
+4     | $ b                           | b $                      | Match b
+5     | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED (no errors)
+  No errors detected.
+
+Parse Tree:
+Start
+├── First
+│   └── (epsilon)
+└── Second
+    └── b
+
+
+Parsing: "a a"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | a a $                    | Apply Start -> First Second
+2     | $ Second First                | a a $                    | Apply First -> a
+3     | $ Second a                    | a a $                    | Match a
+4     | $ Second                      | a $                      | ERROR: No entry for M[Second][a]
+5     | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 1 error(s) recovered
+  Errors (1 found):
+    1. Error at position 2: Unexpected token 'a', no production for Second (found 'a', expected: b) [Recovery: Skipped 1 token(s), popped Second from stack]
+
+Parse Tree:
+Start
+├── First
+│   └── a
+└── Second
+
+
+Parsing: "c"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | c $                      | ERROR: No entry for M[Start][c]
+2     | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 1 error(s) recovered
+  Errors (1 found):
+    1. Error at position 1: Unexpected token 'c', no production for Start (found 'c', expected: a, b) [Recovery: Skipped 1 token(s), popped Start from stack]
+
+Parse Tree:
+Start
+
+

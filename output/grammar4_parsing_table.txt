@@ -1,0 +1,9 @@
+LL(1) Parsing Table
+================================================================================
+               | a                        | b                        | d                        | c                        | $                        |
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+Start          | Start -> Alpha a         | Start -> Alpha a         |                          | Start -> Alpha a         |                          |
+Alpha          | Alpha -> AlphaPrime      | Alpha -> b d AlphaPrime  |                          | Alpha -> AlphaPrime      |                          |
+AlphaPrime     | AlphaPrime -> a d AlphaPrime|                          |                          | AlphaPrime -> c AlphaPrime|                          |
+================================================================================
+LL(1) Verdict: Grammar is NOT LL(1). Conflicts detected.

@@ -1,0 +1,315 @@
+Parse Trees
+============================================================
+Input: "id + id * id"
+Expr
+├── Term
+│   ├── Factor
+│   │   └── id
+│   └── TermPrime
+│       └── (epsilon)
+└── ExprPrime
+    ├── +
+    ├── Term
+    │   ├── Factor
+    │   │   └── id
+    │   └── TermPrime
+    │       ├── *
+    │       ├── Factor
+    │       │   └── id
+    │       └── TermPrime
+    │           └── (epsilon)
+    └── ExprPrime
+        └── (epsilon)
+
+------------------------------------------------------------
+Input: "( id + id ) * id"
+Expr
+├── Term
+│   ├── Factor
+│   │   ├── (
+│   │   ├── Expr
+│   │   │   ├── Term
+│   │   │   │   ├── Factor
+│   │   │   │   │   └── id
+│   │   │   │   └── TermPrime
+│   │   │   │       └── (epsilon)
+│   │   │   └── ExprPrime
+│   │   │       ├── +
+│   │   │       ├── Term
+│   │   │       │   ├── Factor
+│   │   │       │   │   └── id
+│   │   │       │   └── TermPrime
+│   │   │       │       └── (epsilon)
+│   │   │       └── ExprPrime
+│   │   │           └── (epsilon)
+│   │   └── )
+│   └── TermPrime
+│       ├── *
+│       ├── Factor
+│       │   └── id
+│       └── TermPrime
+│           └── (epsilon)
+└── ExprPrime
+    └── (epsilon)
+
+------------------------------------------------------------
+Input: "id"
+Expr
+├── Term
+│   ├── Factor
+│   │   └── id
+│   └── TermPrime
+│       └── (epsilon)
+└── ExprPrime
+    └── (epsilon)
+
+------------------------------------------------------------
+Input: "( id )"
+Expr
+├── Term
+│   ├── Factor
+│   │   ├── (
+│   │   ├── Expr
+│   │   │   ├── Term
+│   │   │   │   ├── Factor
+│   │   │   │   │   └── id
+│   │   │   │   └── TermPrime
+│   │   │   │       └── (epsilon)
+│   │   │   └── ExprPrime
+│   │   │       └── (epsilon)
+│   │   └── )
+│   └── TermPrime
+│       └── (epsilon)
+└── ExprPrime
+    └── (epsilon)
+
+------------------------------------------------------------
+Input: "id + id + id"
+Expr
+├── Term
+│   ├── Factor
+│   │   └── id
+│   └── TermPrime
+│       └── (epsilon)
+└── ExprPrime
+    ├── +
+    ├── Term
+    │   ├── Factor
+    │   │   └── id
+    │   └── TermPrime
+    │       └── (epsilon)
+    └── ExprPrime
+        ├── +
+        ├── Term
+        │   ├── Factor
+        │   │   └── id
+        │   └── TermPrime
+        │       └── (epsilon)
+        └── ExprPrime
+            └── (epsilon)
+
+------------------------------------------------------------
+Input: "id + * id"
+Expr
+├── Term
+│   ├── Factor
+│   │   └── id
+│   └── TermPrime
+│       └── (epsilon)
+└── ExprPrime
+    ├── +
+    ├── Term
+    │   ├── Factor
+    │   │   └── id
+    │   └── TermPrime
+    │       └── (epsilon)
+    └── ExprPrime
+        └── (epsilon)
+
+------------------------------------------------------------
+Input: "id + id *"
+Expr
+├── Term
+│   ├── Factor
+│   │   └── id
+│   └── TermPrime
+│       └── (epsilon)
+└── ExprPrime
+    ├── +
+    ├── Term
+    │   ├── Factor
+    │   │   └── id
+    │   └── TermPrime
+    │       ├── *
+    │       ├── Factor
+    │       └── TermPrime
+    │           └── (epsilon)
+    └── ExprPrime
+        └── (epsilon)
+
+------------------------------------------------------------
+Input: "+ id"
+Expr
+├── Term
+│   ├── Factor
+│   │   └── id
+│   └── TermPrime
+│       └── (epsilon)
+└── ExprPrime
+    └── (epsilon)
+
+------------------------------------------------------------
+Input: "( id + id"
+Expr
+├── Term
+│   ├── Factor
+│   │   ├── (
+│   │   ├── Expr
+│   │   │   ├── Term
+│   │   │   │   ├── Factor
+│   │   │   │   │   └── id
+│   │   │   │   └── TermPrime
+│   │   │   │       └── (epsilon)
+│   │   │   └── ExprPrime
+│   │   │       ├── +
+│   │   │       ├── Term
+│   │   │       │   ├── Factor
+│   │   │       │   │   └── id
+│   │   │       │   └── TermPrime
+│   │   │       │       └── (epsilon)
+│   │   │       └── ExprPrime
+│   │   │           └── (epsilon)
+│   │   └── )
+│   └── TermPrime
+│       └── (epsilon)
+└── ExprPrime
+    └── (epsilon)
+
+------------------------------------------------------------
+Input: "id id"
+Expr
+├── Term
+│   ├── Factor
+│   │   └── id
+│   └── TermPrime
+└── ExprPrime
+    └── (epsilon)
+
+------------------------------------------------------------
+Input: "id"
+Expr
+├── Term
+│   ├── Factor
+│   │   └── id
+│   └── TermPrime
+│       └── (epsilon)
+└── ExprPrime
+    └── (epsilon)
+
+------------------------------------------------------------
+Input: "( ( id ) )"
+Expr
+├── Term
+│   ├── Factor
+│   │   ├── (
+│   │   ├── Expr
+│   │   │   ├── Term
+│   │   │   │   ├── Factor
+│   │   │   │   │   ├── (
+│   │   │   │   │   ├── Expr
+│   │   │   │   │   │   ├── Term
+│   │   │   │   │   │   │   ├── Factor
+│   │   │   │   │   │   │   │   └── id
+│   │   │   │   │   │   │   └── TermPrime
+│   │   │   │   │   │   │       └── (epsilon)
+│   │   │   │   │   │   └── ExprPrime
+│   │   │   │   │   │       └── (epsilon)
+│   │   │   │   │   └── )
+│   │   │   │   └── TermPrime
+│   │   │   │       └── (epsilon)
+│   │   │   └── ExprPrime
+│   │   │       └── (epsilon)
+│   │   └── )
+│   └── TermPrime
+│       └── (epsilon)
+└── ExprPrime
+    └── (epsilon)
+
+------------------------------------------------------------
+Input: "( ( ( id + id ) ) )"
+Expr
+├── Term
+│   ├── Factor
+│   │   ├── (
+│   │   ├── Expr
+│   │   │   ├── Term
+│   │   │   │   ├── Factor
+│   │   │   │   │   ├── (
+│   │   │   │   │   ├── Expr
+│   │   │   │   │   │   ├── Term
+│   │   │   │   │   │   │   ├── Factor
+│   │   │   │   │   │   │   │   ├── (
+│   │   │   │   │   │   │   │   ├── Expr
+│   │   │   │   │   │   │   │   │   ├── Term
+│   │   │   │   │   │   │   │   │   │   ├── Factor
+│   │   │   │   │   │   │   │   │   │   │   └── id
+│   │   │   │   │   │   │   │   │   │   └── TermPrime
+│   │   │   │   │   │   │   │   │   │       └── (epsilon)
+│   │   │   │   │   │   │   │   │   └── ExprPrime
+│   │   │   │   │   │   │   │   │       ├── +
+│   │   │   │   │   │   │   │   │       ├── Term
+│   │   │   │   │   │   │   │   │       │   ├── Factor
+│   │   │   │   │   │   │   │   │       │   │   └── id
+│   │   │   │   │   │   │   │   │       │   └── TermPrime
+│   │   │   │   │   │   │   │   │       │       └── (epsilon)
+│   │   │   │   │   │   │   │   │       └── ExprPrime
+│   │   │   │   │   │   │   │   │           └── (epsilon)
+│   │   │   │   │   │   │   │   └── )
+│   │   │   │   │   │   │   └── TermPrime
+│   │   │   │   │   │   │       └── (epsilon)
+│   │   │   │   │   │   └── ExprPrime
+│   │   │   │   │   │       └── (epsilon)
+│   │   │   │   │   └── )
+│   │   │   │   └── TermPrime
+│   │   │   │       └── (epsilon)
+│   │   │   └── ExprPrime
+│   │   │       └── (epsilon)
+│   │   └── )
+│   └── TermPrime
+│       └── (epsilon)
+└── ExprPrime
+    └── (epsilon)
+
+------------------------------------------------------------
+Input: "id + id + id + id"
+Expr
+├── Term
+│   ├── Factor
+│   │   └── id
+│   └── TermPrime
+│       └── (epsilon)
+└── ExprPrime
+    ├── +
+    ├── Term
+    │   ├── Factor
+    │   │   └── id
+    │   └── TermPrime
+    │       └── (epsilon)
+    └── ExprPrime
+        ├── +
+        ├── Term
+        │   ├── Factor
+        │   │   └── id
+        │   └── TermPrime
+        │       └── (epsilon)
+        └── ExprPrime
+            ├── +
+            ├── Term
+            │   ├── Factor
+            │   │   └── id
+            │   └── TermPrime
+            │       └── (epsilon)
+            └── ExprPrime
+                └── (epsilon)
+
+------------------------------------------------------------

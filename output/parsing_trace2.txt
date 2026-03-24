@@ -1,0 +1,732 @@
+Parsing Traces - Part 2
+============================================================
+Parsing: "id + id + id + id"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Expr                        | id + id + id + id $      | Apply Expr -> Term ExprPrime
+2     | $ ExprPrime Term              | id + id + id + id $      | Apply Term -> Factor TermPrime
+3     | $ ExprPrime TermPrime Factor  | id + id + id + id $      | Apply Factor -> id
+4     | $ ExprPrime TermPrime id      | id + id + id + id $      | Match id
+5     | $ ExprPrime TermPrime         | + id + id + id $         | Apply TermPrime -> epsilon
+6     | $ ExprPrime                   | + id + id + id $         | Apply ExprPrime -> + Term ExprPrime
+7     | $ ExprPrime Term +            | + id + id + id $         | Match +
+8     | $ ExprPrime Term              | id + id + id $           | Apply Term -> Factor TermPrime
+9     | $ ExprPrime TermPrime Factor  | id + id + id $           | Apply Factor -> id
+10    | $ ExprPrime TermPrime id      | id + id + id $           | Match id
+11    | $ ExprPrime TermPrime         | + id + id $              | Apply TermPrime -> epsilon
+12    | $ ExprPrime                   | + id + id $              | Apply ExprPrime -> + Term ExprPrime
+13    | $ ExprPrime Term +            | + id + id $              | Match +
+14    | $ ExprPrime Term              | id + id $                | Apply Term -> Factor TermPrime
+15    | $ ExprPrime TermPrime Factor  | id + id $                | Apply Factor -> id
+16    | $ ExprPrime TermPrime id      | id + id $                | Match id
+17    | $ ExprPrime TermPrime         | + id $                   | Apply TermPrime -> epsilon
+18    | $ ExprPrime                   | + id $                   | Apply ExprPrime -> + Term ExprPrime
+19    | $ ExprPrime Term +            | + id $                   | Match +
+20    | $ ExprPrime Term              | id $                     | Apply Term -> Factor TermPrime
+21    | $ ExprPrime TermPrime Factor  | id $                     | Apply Factor -> id
+22    | $ ExprPrime TermPrime id      | id $                     | Match id
+23    | $ ExprPrime TermPrime         | $                        | Apply TermPrime -> epsilon
+24    | $ ExprPrime                   | $                        | Apply ExprPrime -> epsilon
+25    | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED (no errors)
+  No errors detected.
+
+Parse Tree:
+Expr
+├── Term
+│   ├── Factor
+│   │   └── id
+│   └── TermPrime
+│       └── (epsilon)
+└── ExprPrime
+    ├── +
+    ├── Term
+    │   ├── Factor
+    │   │   └── id
+    │   └── TermPrime
+    │       └── (epsilon)
+    └── ExprPrime
+        ├── +
+        ├── Term
+        │   ├── Factor
+        │   │   └── id
+        │   └── TermPrime
+        │       └── (epsilon)
+        └── ExprPrime
+            ├── +
+            ├── Term
+            │   ├── Factor
+            │   │   └── id
+            │   └── TermPrime
+            │       └── (epsilon)
+            └── ExprPrime
+                └── (epsilon)
+
+Parsing: "assign"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Stmt                        | assign $                 | Apply Stmt -> assign
+2     | $ assign                      | assign $                 | Match assign
+3     | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED (no errors)
+  No errors detected.
+
+Parse Tree:
+Stmt
+└── assign
+
+Parsing: "if id relop id then assign"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Stmt                        | if id relop id then assign $| Apply Stmt -> if Cond then Stmt StmtPrime
+2     | $ StmtPrime Stmt then Cond if | if id relop id then assign $| Match if
+3     | $ StmtPrime Stmt then Cond    | id relop id then assign $| Apply Cond -> id relop id
+4     | $ StmtPrime Stmt then id relop id| id relop id then assign $| Match id
+5     | $ StmtPrime Stmt then id relop| relop id then assign $   | Match relop
+6     | $ StmtPrime Stmt then id      | id then assign $         | Match id
+7     | $ StmtPrime Stmt then         | then assign $            | Match then
+8     | $ StmtPrime Stmt              | assign $                 | Apply Stmt -> assign
+9     | $ StmtPrime assign            | assign $                 | Match assign
+10    | $ StmtPrime                   | $                        | Apply StmtPrime -> epsilon
+11    | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED (no errors)
+  No errors detected.
+
+Parse Tree:
+Stmt
+├── if
+├── Cond
+│   ├── id
+│   ├── relop
+│   └── id
+├── then
+├── Stmt
+│   └── assign
+└── StmtPrime
+    └── (epsilon)
+
+Parsing: "if id relop id then assign else assign"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Stmt                        | if id relop id then assign else assign $| Apply Stmt -> if Cond then Stmt StmtPrime
+2     | $ StmtPrime Stmt then Cond if | if id relop id then assign else assign $| Match if
+3     | $ StmtPrime Stmt then Cond    | id relop id then assign else assign $| Apply Cond -> id relop id
+4     | $ StmtPrime Stmt then id relop id| id relop id then assign else assign $| Match id
+5     | $ StmtPrime Stmt then id relop| relop id then assign else assign $| Match relop
+6     | $ StmtPrime Stmt then id      | id then assign else assign $| Match id
+7     | $ StmtPrime Stmt then         | then assign else assign $| Match then
+8     | $ StmtPrime Stmt              | assign else assign $     | Apply Stmt -> assign
+9     | $ StmtPrime assign            | assign else assign $     | Match assign
+10    | $ StmtPrime                   | else assign $            | Apply StmtPrime -> else Stmt
+11    | $ Stmt else                   | else assign $            | Match else
+12    | $ Stmt                        | assign $                 | Apply Stmt -> assign
+13    | $ assign                      | assign $                 | Match assign
+14    | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED (no errors)
+  No errors detected.
+
+Parse Tree:
+Stmt
+├── if
+├── Cond
+│   ├── id
+│   ├── relop
+│   └── id
+├── then
+├── Stmt
+│   └── assign
+└── StmtPrime
+    ├── else
+    └── Stmt
+        └── assign
+
+Parsing: "if id relop id then if id relop id then assign else assign"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Stmt                        | if id relop id then if id relop id then assign else assign $| Apply Stmt -> if Cond then Stmt StmtPrime
+2     | $ StmtPrime Stmt then Cond if | if id relop id then if id relop id then assign else assign $| Match if
+3     | $ StmtPrime Stmt then Cond    | id relop id then if id relop id then assign else assign $| Apply Cond -> id relop id
+4     | $ StmtPrime Stmt then id relop id| id relop id then if id relop id then assign else assign $| Match id
+5     | $ StmtPrime Stmt then id relop| relop id then if id relop id then assign else assign $| Match relop
+6     | $ StmtPrime Stmt then id      | id then if id relop id then assign else assign $| Match id
+7     | $ StmtPrime Stmt then         | then if id relop id then assign else assign $| Match then
+8     | $ StmtPrime Stmt              | if id relop id then assign else assign $| Apply Stmt -> if Cond then Stmt StmtPrime
+9     | $ StmtPrime StmtPrime Stmt then Cond if| if id relop id then assign else assign $| Match if
+10    | $ StmtPrime StmtPrime Stmt then Cond| id relop id then assign else assign $| Apply Cond -> id relop id
+11    | $ StmtPrime StmtPrime Stmt then id relop id| id relop id then assign else assign $| Match id
+12    | $ StmtPrime StmtPrime Stmt then id relop| relop id then assign else assign $| Match relop
+13    | $ StmtPrime StmtPrime Stmt then id| id then assign else assign $| Match id
+14    | $ StmtPrime StmtPrime Stmt then| then assign else assign $| Match then
+15    | $ StmtPrime StmtPrime Stmt    | assign else assign $     | Apply Stmt -> assign
+16    | $ StmtPrime StmtPrime assign  | assign else assign $     | Match assign
+17    | $ StmtPrime StmtPrime         | else assign $            | Apply StmtPrime -> else Stmt
+18    | $ StmtPrime Stmt else         | else assign $            | Match else
+19    | $ StmtPrime Stmt              | assign $                 | Apply Stmt -> assign
+20    | $ StmtPrime assign            | assign $                 | Match assign
+21    | $ StmtPrime                   | $                        | Apply StmtPrime -> epsilon
+22    | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED (no errors)
+  No errors detected.
+
+Parse Tree:
+Stmt
+├── if
+├── Cond
+│   ├── id
+│   ├── relop
+│   └── id
+├── then
+├── Stmt
+│   ├── if
+│   ├── Cond
+│   │   ├── id
+│   │   ├── relop
+│   │   └── id
+│   ├── then
+│   ├── Stmt
+│   │   └── assign
+│   └── StmtPrime
+│       ├── else
+│       └── Stmt
+│           └── assign
+└── StmtPrime
+    └── (epsilon)
+
+Parsing: "if id then assign"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Stmt                        | if id then assign $      | Apply Stmt -> if Cond then Stmt StmtPrime
+2     | $ StmtPrime Stmt then Cond if | if id then assign $      | Match if
+3     | $ StmtPrime Stmt then Cond    | id then assign $         | Apply Cond -> id relop id
+4     | $ StmtPrime Stmt then id relop id| id then assign $         | Match id
+5     | $ StmtPrime Stmt then id relop| then assign $            | ERROR: Expected 'relop' but found 'then'
+6     | $ StmtPrime Stmt then id      | then assign $            | ERROR: Expected 'id' but found 'then'
+7     | $ StmtPrime Stmt then         | then assign $            | Match then
+8     | $ StmtPrime Stmt              | assign $                 | Apply Stmt -> assign
+9     | $ StmtPrime assign            | assign $                 | Match assign
+10    | $ StmtPrime                   | $                        | Apply StmtPrime -> epsilon
+11    | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 2 error(s) recovered
+  Errors (2 found):
+    1. Error at position 2: Expected 'relop' but found 'then' (found 'then', expected: relop) [Recovery: Popped 'relop' from stack (missing token)]
+    2. Error at position 2: Expected 'id' but found 'then' (found 'then', expected: id) [Recovery: Popped 'id' from stack (missing token)]
+
+Parse Tree:
+Stmt
+├── if
+├── Cond
+│   ├── id
+│   ├── relop
+│   └── id
+├── then
+├── Stmt
+│   └── assign
+└── StmtPrime
+    └── (epsilon)
+
+Parsing: "else assign"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Stmt                        | else assign $            | ERROR: No entry for M[Stmt][else]
+2     | $                             | else assign $            | ERROR: Extra input after parsing complete
+----------------------------------------------------------------------------------------------------
+Result: REJECTED
+  Errors (2 found):
+    1. Error at position 0: Unexpected token 'else', no production for Stmt (found 'else', expected: if, assign) [Recovery: Popped Stmt from stack (sync token 'else' in FOLLOW set)]
+    2. Error at position -1: Unexpected end of input. Remaining stack: $ (found '$', expected: $) [Recovery: Parsing terminated]
+
+Parse Tree:
+Stmt
+
+Parsing: "if id relop id then"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Stmt                        | if id relop id then $    | Apply Stmt -> if Cond then Stmt StmtPrime
+2     | $ StmtPrime Stmt then Cond if | if id relop id then $    | Match if
+3     | $ StmtPrime Stmt then Cond    | id relop id then $       | Apply Cond -> id relop id
+4     | $ StmtPrime Stmt then id relop id| id relop id then $       | Match id
+5     | $ StmtPrime Stmt then id relop| relop id then $          | Match relop
+6     | $ StmtPrime Stmt then id      | id then $                | Match id
+7     | $ StmtPrime Stmt then         | then $                   | Match then
+8     | $ StmtPrime Stmt              | $                        | ERROR: No entry for M[Stmt][$]
+9     | $ StmtPrime                   | $                        | Apply StmtPrime -> epsilon
+10    | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 1 error(s) recovered
+  Errors (1 found):
+    1. Error at position 5: Unexpected token '$', no production for Stmt (found '$', expected: if, assign) [Recovery: Popped Stmt from stack (sync token '$' in FOLLOW set)]
+
+Parse Tree:
+Stmt
+├── if
+├── Cond
+│   ├── id
+│   ├── relop
+│   └── id
+├── then
+├── Stmt
+└── StmtPrime
+    └── (epsilon)
+
+Parsing: "if id relop id assign"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Stmt                        | if id relop id assign $  | Apply Stmt -> if Cond then Stmt StmtPrime
+2     | $ StmtPrime Stmt then Cond if | if id relop id assign $  | Match if
+3     | $ StmtPrime Stmt then Cond    | id relop id assign $     | Apply Cond -> id relop id
+4     | $ StmtPrime Stmt then id relop id| id relop id assign $     | Match id
+5     | $ StmtPrime Stmt then id relop| relop id assign $        | Match relop
+6     | $ StmtPrime Stmt then id      | id assign $              | Match id
+7     | $ StmtPrime Stmt then         | assign $                 | ERROR: Expected 'then' but found 'assign'
+8     | $ StmtPrime Stmt              | assign $                 | Apply Stmt -> assign
+9     | $ StmtPrime assign            | assign $                 | Match assign
+10    | $ StmtPrime                   | $                        | Apply StmtPrime -> epsilon
+11    | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 1 error(s) recovered
+  Errors (1 found):
+    1. Error at position 4: Expected 'then' but found 'assign' (found 'assign', expected: then) [Recovery: Popped 'then' from stack (missing token)]
+
+Parse Tree:
+Stmt
+├── if
+├── Cond
+│   ├── id
+│   ├── relop
+│   └── id
+├── then
+├── Stmt
+│   └── assign
+└── StmtPrime
+    └── (epsilon)
+
+Parsing: "assign"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Stmt                        | assign $                 | Apply Stmt -> assign
+2     | $ assign                      | assign $                 | Match assign
+3     | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED (no errors)
+  No errors detected.
+
+Parse Tree:
+Stmt
+└── assign
+
+Parsing: "if id relop id then if id relop id then assign else assign"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Stmt                        | if id relop id then if id relop id then assign else assign $| Apply Stmt -> if Cond then Stmt StmtPrime
+2     | $ StmtPrime Stmt then Cond if | if id relop id then if id relop id then assign else assign $| Match if
+3     | $ StmtPrime Stmt then Cond    | id relop id then if id relop id then assign else assign $| Apply Cond -> id relop id
+4     | $ StmtPrime Stmt then id relop id| id relop id then if id relop id then assign else assign $| Match id
+5     | $ StmtPrime Stmt then id relop| relop id then if id relop id then assign else assign $| Match relop
+6     | $ StmtPrime Stmt then id      | id then if id relop id then assign else assign $| Match id
+7     | $ StmtPrime Stmt then         | then if id relop id then assign else assign $| Match then
+8     | $ StmtPrime Stmt              | if id relop id then assign else assign $| Apply Stmt -> if Cond then Stmt StmtPrime
+9     | $ StmtPrime StmtPrime Stmt then Cond if| if id relop id then assign else assign $| Match if
+10    | $ StmtPrime StmtPrime Stmt then Cond| id relop id then assign else assign $| Apply Cond -> id relop id
+11    | $ StmtPrime StmtPrime Stmt then id relop id| id relop id then assign else assign $| Match id
+12    | $ StmtPrime StmtPrime Stmt then id relop| relop id then assign else assign $| Match relop
+13    | $ StmtPrime StmtPrime Stmt then id| id then assign else assign $| Match id
+14    | $ StmtPrime StmtPrime Stmt then| then assign else assign $| Match then
+15    | $ StmtPrime StmtPrime Stmt    | assign else assign $     | Apply Stmt -> assign
+16    | $ StmtPrime StmtPrime assign  | assign else assign $     | Match assign
+17    | $ StmtPrime StmtPrime         | else assign $            | Apply StmtPrime -> else Stmt
+18    | $ StmtPrime Stmt else         | else assign $            | Match else
+19    | $ StmtPrime Stmt              | assign $                 | Apply Stmt -> assign
+20    | $ StmtPrime assign            | assign $                 | Match assign
+21    | $ StmtPrime                   | $                        | Apply StmtPrime -> epsilon
+22    | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED (no errors)
+  No errors detected.
+
+Parse Tree:
+Stmt
+├── if
+├── Cond
+│   ├── id
+│   ├── relop
+│   └── id
+├── then
+├── Stmt
+│   ├── if
+│   ├── Cond
+│   │   ├── id
+│   │   ├── relop
+│   │   └── id
+│   ├── then
+│   ├── Stmt
+│   │   └── assign
+│   └── StmtPrime
+│       ├── else
+│       └── Stmt
+│           └── assign
+└── StmtPrime
+    └── (epsilon)
+
+Parsing: "a"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | a $                      | Apply Start -> Alpha a
+2     | $ a Alpha                     | a $                      | Apply Alpha -> AlphaPrime
+3     | $ a AlphaPrime                | a $                      | Apply AlphaPrime -> a d AlphaPrime
+4     | $ a AlphaPrime d a            | a $                      | Match a
+5     | $ a AlphaPrime d              | $                        | ERROR: Expected 'd' but found '$'
+6     | $ a AlphaPrime                | $                        | ERROR: No entry for M[AlphaPrime][$]
+7     | $ a                           | $                        | ERROR: Expected 'a' but found '$'
+8     | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 3 error(s) recovered
+  Errors (3 found):
+    1. Error at position 1: Expected 'd' but found '$' (found '$', expected: d) [Recovery: Popped 'd' from stack (missing token)]
+    2. Error at position 1: Unexpected token '$', no production for AlphaPrime (found '$', expected: c, a) [Recovery: Popped AlphaPrime from stack (sync token '$' in FOLLOW set)]
+    3. Error at position 1: Expected 'a' but found '$' (found '$', expected: a) [Recovery: Popped 'a' from stack (missing token)]
+
+Parse Tree:
+Start
+├── Alpha
+│   └── AlphaPrime
+│       ├── a
+│       ├── d
+│       └── AlphaPrime
+└── a
+
+Parsing: "b"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | b $                      | Apply Start -> Alpha a
+2     | $ a Alpha                     | b $                      | Apply Alpha -> b d AlphaPrime
+3     | $ a AlphaPrime d b            | b $                      | Match b
+4     | $ a AlphaPrime d              | $                        | ERROR: Expected 'd' but found '$'
+5     | $ a AlphaPrime                | $                        | ERROR: No entry for M[AlphaPrime][$]
+6     | $ a                           | $                        | ERROR: Expected 'a' but found '$'
+7     | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 3 error(s) recovered
+  Errors (3 found):
+    1. Error at position 1: Expected 'd' but found '$' (found '$', expected: d) [Recovery: Popped 'd' from stack (missing token)]
+    2. Error at position 1: Unexpected token '$', no production for AlphaPrime (found '$', expected: c, a) [Recovery: Popped AlphaPrime from stack (sync token '$' in FOLLOW set)]
+    3. Error at position 1: Expected 'a' but found '$' (found '$', expected: a) [Recovery: Popped 'a' from stack (missing token)]
+
+Parse Tree:
+Start
+├── Alpha
+│   ├── b
+│   ├── d
+│   └── AlphaPrime
+└── a
+
+Parsing: "b d a"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | b d a $                  | Apply Start -> Alpha a
+2     | $ a Alpha                     | b d a $                  | Apply Alpha -> b d AlphaPrime
+3     | $ a AlphaPrime d b            | b d a $                  | Match b
+4     | $ a AlphaPrime d              | d a $                    | Match d
+5     | $ a AlphaPrime                | a $                      | Apply AlphaPrime -> a d AlphaPrime
+6     | $ a AlphaPrime d a            | a $                      | Match a
+7     | $ a AlphaPrime d              | $                        | ERROR: Expected 'd' but found '$'
+8     | $ a AlphaPrime                | $                        | ERROR: No entry for M[AlphaPrime][$]
+9     | $ a                           | $                        | ERROR: Expected 'a' but found '$'
+10    | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 3 error(s) recovered
+  Errors (3 found):
+    1. Error at position 3: Expected 'd' but found '$' (found '$', expected: d) [Recovery: Popped 'd' from stack (missing token)]
+    2. Error at position 3: Unexpected token '$', no production for AlphaPrime (found '$', expected: c, a) [Recovery: Popped AlphaPrime from stack (sync token '$' in FOLLOW set)]
+    3. Error at position 3: Expected 'a' but found '$' (found '$', expected: a) [Recovery: Popped 'a' from stack (missing token)]
+
+Parse Tree:
+Start
+├── Alpha
+│   ├── b
+│   ├── d
+│   └── AlphaPrime
+│       ├── a
+│       ├── d
+│       └── AlphaPrime
+└── a
+
+Parsing: "b d c a"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | b d c a $                | Apply Start -> Alpha a
+2     | $ a Alpha                     | b d c a $                | Apply Alpha -> b d AlphaPrime
+3     | $ a AlphaPrime d b            | b d c a $                | Match b
+4     | $ a AlphaPrime d              | d c a $                  | Match d
+5     | $ a AlphaPrime                | c a $                    | Apply AlphaPrime -> c AlphaPrime
+6     | $ a AlphaPrime c              | c a $                    | Match c
+7     | $ a AlphaPrime                | a $                      | Apply AlphaPrime -> a d AlphaPrime
+8     | $ a AlphaPrime d a            | a $                      | Match a
+9     | $ a AlphaPrime d              | $                        | ERROR: Expected 'd' but found '$'
+10    | $ a AlphaPrime                | $                        | ERROR: No entry for M[AlphaPrime][$]
+11    | $ a                           | $                        | ERROR: Expected 'a' but found '$'
+12    | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 3 error(s) recovered
+  Errors (3 found):
+    1. Error at position 4: Expected 'd' but found '$' (found '$', expected: d) [Recovery: Popped 'd' from stack (missing token)]
+    2. Error at position 4: Unexpected token '$', no production for AlphaPrime (found '$', expected: c, a) [Recovery: Popped AlphaPrime from stack (sync token '$' in FOLLOW set)]
+    3. Error at position 4: Expected 'a' but found '$' (found '$', expected: a) [Recovery: Popped 'a' from stack (missing token)]
+
+Parse Tree:
+Start
+├── Alpha
+│   ├── b
+│   ├── d
+│   └── AlphaPrime
+│       ├── c
+│       └── AlphaPrime
+│           ├── a
+│           ├── d
+│           └── AlphaPrime
+└── a
+
+Parsing: "b d a d a"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | b d a d a $              | Apply Start -> Alpha a
+2     | $ a Alpha                     | b d a d a $              | Apply Alpha -> b d AlphaPrime
+3     | $ a AlphaPrime d b            | b d a d a $              | Match b
+4     | $ a AlphaPrime d              | d a d a $                | Match d
+5     | $ a AlphaPrime                | a d a $                  | Apply AlphaPrime -> a d AlphaPrime
+6     | $ a AlphaPrime d a            | a d a $                  | Match a
+7     | $ a AlphaPrime d              | d a $                    | Match d
+8     | $ a AlphaPrime                | a $                      | Apply AlphaPrime -> a d AlphaPrime
+9     | $ a AlphaPrime d a            | a $                      | Match a
+10    | $ a AlphaPrime d              | $                        | ERROR: Expected 'd' but found '$'
+11    | $ a AlphaPrime                | $                        | ERROR: No entry for M[AlphaPrime][$]
+12    | $ a                           | $                        | ERROR: Expected 'a' but found '$'
+13    | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 3 error(s) recovered
+  Errors (3 found):
+    1. Error at position 5: Expected 'd' but found '$' (found '$', expected: d) [Recovery: Popped 'd' from stack (missing token)]
+    2. Error at position 5: Unexpected token '$', no production for AlphaPrime (found '$', expected: c, a) [Recovery: Popped AlphaPrime from stack (sync token '$' in FOLLOW set)]
+    3. Error at position 5: Expected 'a' but found '$' (found '$', expected: a) [Recovery: Popped 'a' from stack (missing token)]
+
+Parse Tree:
+Start
+├── Alpha
+│   ├── b
+│   ├── d
+│   └── AlphaPrime
+│       ├── a
+│       ├── d
+│       └── AlphaPrime
+│           ├── a
+│           ├── d
+│           └── AlphaPrime
+└── a
+
+Parsing: "d"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | d $                      | ERROR: No entry for M[Start][d]
+2     | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 1 error(s) recovered
+  Errors (1 found):
+    1. Error at position 1: Unexpected token 'd', no production for Start (found 'd', expected: b, c, a) [Recovery: Skipped 1 token(s), popped Start from stack]
+
+Parse Tree:
+Start
+
+Parsing: "a a"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | a a $                    | Apply Start -> Alpha a
+2     | $ a Alpha                     | a a $                    | Apply Alpha -> AlphaPrime
+3     | $ a AlphaPrime                | a a $                    | Apply AlphaPrime -> a d AlphaPrime
+4     | $ a AlphaPrime d a            | a a $                    | Match a
+5     | $ a AlphaPrime d              | a $                      | ERROR: Expected 'd' but found 'a'
+6     | $ a AlphaPrime                | a $                      | Apply AlphaPrime -> a d AlphaPrime
+7     | $ a AlphaPrime d a            | a $                      | Match a
+8     | $ a AlphaPrime d              | $                        | ERROR: Expected 'd' but found '$'
+9     | $ a AlphaPrime                | $                        | ERROR: No entry for M[AlphaPrime][$]
+10    | $ a                           | $                        | ERROR: Expected 'a' but found '$'
+11    | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 4 error(s) recovered
+  Errors (4 found):
+    1. Error at position 1: Expected 'd' but found 'a' (found 'a', expected: d) [Recovery: Popped 'd' from stack (missing token)]
+    2. Error at position 2: Expected 'd' but found '$' (found '$', expected: d) [Recovery: Popped 'd' from stack (missing token)]
+    3. Error at position 2: Unexpected token '$', no production for AlphaPrime (found '$', expected: c, a) [Recovery: Popped AlphaPrime from stack (sync token '$' in FOLLOW set)]
+    4. Error at position 2: Expected 'a' but found '$' (found '$', expected: a) [Recovery: Popped 'a' from stack (missing token)]
+
+Parse Tree:
+Start
+├── Alpha
+│   └── AlphaPrime
+│       ├── a
+│       ├── d
+│       └── AlphaPrime
+│           ├── a
+│           ├── d
+│           └── AlphaPrime
+└── a
+
+Parsing: "c b d"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | c b d $                  | Apply Start -> Alpha a
+2     | $ a Alpha                     | c b d $                  | Apply Alpha -> AlphaPrime
+3     | $ a AlphaPrime                | c b d $                  | Apply AlphaPrime -> c AlphaPrime
+4     | $ a AlphaPrime c              | c b d $                  | Match c
+5     | $ a AlphaPrime                | b d $                    | ERROR: No entry for M[AlphaPrime][b]
+6     | $ a                           | $                        | ERROR: Expected 'a' but found '$'
+7     | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 2 error(s) recovered
+  Errors (2 found):
+    1. Error at position 3: Unexpected token 'b', no production for AlphaPrime (found 'b', expected: c, a) [Recovery: Skipped 2 token(s), popped AlphaPrime from stack]
+    2. Error at position 3: Expected 'a' but found '$' (found '$', expected: a) [Recovery: Popped 'a' from stack (missing token)]
+
+Parse Tree:
+Start
+├── Alpha
+│   └── AlphaPrime
+│       ├── c
+│       └── AlphaPrime
+└── a
+
+Parsing: "b d d a"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | b d d a $                | Apply Start -> Alpha a
+2     | $ a Alpha                     | b d d a $                | Apply Alpha -> b d AlphaPrime
+3     | $ a AlphaPrime d b            | b d d a $                | Match b
+4     | $ a AlphaPrime d              | d d a $                  | Match d
+5     | $ a AlphaPrime                | d a $                    | ERROR: No entry for M[AlphaPrime][d]
+6     | $ a                           | a $                      | Match a
+7     | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 1 error(s) recovered
+  Errors (1 found):
+    1. Error at position 3: Unexpected token 'd', no production for AlphaPrime (found 'd', expected: c, a) [Recovery: Skipped 1 token(s), popped AlphaPrime from stack]
+
+Parse Tree:
+Start
+├── Alpha
+│   ├── b
+│   ├── d
+│   └── AlphaPrime
+└── a
+
+Parsing: "b d c c c a"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | b d c c c a $            | Apply Start -> Alpha a
+2     | $ a Alpha                     | b d c c c a $            | Apply Alpha -> b d AlphaPrime
+3     | $ a AlphaPrime d b            | b d c c c a $            | Match b
+4     | $ a AlphaPrime d              | d c c c a $              | Match d
+5     | $ a AlphaPrime                | c c c a $                | Apply AlphaPrime -> c AlphaPrime
+6     | $ a AlphaPrime c              | c c c a $                | Match c
+7     | $ a AlphaPrime                | c c a $                  | Apply AlphaPrime -> c AlphaPrime
+8     | $ a AlphaPrime c              | c c a $                  | Match c
+9     | $ a AlphaPrime                | c a $                    | Apply AlphaPrime -> c AlphaPrime
+10    | $ a AlphaPrime c              | c a $                    | Match c
+11    | $ a AlphaPrime                | a $                      | Apply AlphaPrime -> a d AlphaPrime
+12    | $ a AlphaPrime d a            | a $                      | Match a
+13    | $ a AlphaPrime d              | $                        | ERROR: Expected 'd' but found '$'
+14    | $ a AlphaPrime                | $                        | ERROR: No entry for M[AlphaPrime][$]
+15    | $ a                           | $                        | ERROR: Expected 'a' but found '$'
+16    | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 3 error(s) recovered
+  Errors (3 found):
+    1. Error at position 6: Expected 'd' but found '$' (found '$', expected: d) [Recovery: Popped 'd' from stack (missing token)]
+    2. Error at position 6: Unexpected token '$', no production for AlphaPrime (found '$', expected: c, a) [Recovery: Popped AlphaPrime from stack (sync token '$' in FOLLOW set)]
+    3. Error at position 6: Expected 'a' but found '$' (found '$', expected: a) [Recovery: Popped 'a' from stack (missing token)]
+
+Parse Tree:
+Start
+├── Alpha
+│   ├── b
+│   ├── d
+│   └── AlphaPrime
+│       ├── c
+│       └── AlphaPrime
+│           ├── c
+│           └── AlphaPrime
+│               ├── c
+│               └── AlphaPrime
+│                   ├── a
+│                   ├── d
+│                   └── AlphaPrime
+└── a
+
+Parsing: "b d a d a d a"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | b d a d a d a $          | Apply Start -> Alpha a
+2     | $ a Alpha                     | b d a d a d a $          | Apply Alpha -> b d AlphaPrime
+3     | $ a AlphaPrime d b            | b d a d a d a $          | Match b
+4     | $ a AlphaPrime d              | d a d a d a $            | Match d
+5     | $ a AlphaPrime                | a d a d a $              | Apply AlphaPrime -> a d AlphaPrime
+6     | $ a AlphaPrime d a            | a d a d a $              | Match a
+7     | $ a AlphaPrime d              | d a d a $                | Match d
+8     | $ a AlphaPrime                | a d a $                  | Apply AlphaPrime -> a d AlphaPrime
+9     | $ a AlphaPrime d a            | a d a $                  | Match a
+10    | $ a AlphaPrime d              | d a $                    | Match d
+11    | $ a AlphaPrime                | a $                      | Apply AlphaPrime -> a d AlphaPrime
+12    | $ a AlphaPrime d a            | a $                      | Match a
+13    | $ a AlphaPrime d              | $                        | ERROR: Expected 'd' but found '$'
+14    | $ a AlphaPrime                | $                        | ERROR: No entry for M[AlphaPrime][$]
+15    | $ a                           | $                        | ERROR: Expected 'a' but found '$'
+16    | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 3 error(s) recovered
+  Errors (3 found):
+    1. Error at position 7: Expected 'd' but found '$' (found '$', expected: d) [Recovery: Popped 'd' from stack (missing token)]
+    2. Error at position 7: Unexpected token '$', no production for AlphaPrime (found '$', expected: c, a) [Recovery: Popped AlphaPrime from stack (sync token '$' in FOLLOW set)]
+    3. Error at position 7: Expected 'a' but found '$' (found '$', expected: a) [Recovery: Popped 'a' from stack (missing token)]
+
+Parse Tree:
+Start
+├── Alpha
+│   ├── b
+│   ├── d
+│   └── AlphaPrime
+│       ├── a
+│       ├── d
+│       └── AlphaPrime
+│           ├── a
+│           ├── d
+│           └── AlphaPrime
+│               ├── a
+│               ├── d
+│               └── AlphaPrime
+└── a
+

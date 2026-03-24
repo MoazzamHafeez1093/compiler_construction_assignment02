@@ -1,0 +1,87 @@
+Parsing: "a"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | a $                      | Apply Start -> First Second
+2     | $ Second First                | a $                      | Apply First -> a
+3     | $ Second a                    | a $                      | Match a
+4     | $ Second                      | $                        | ERROR: No entry for M[Second][$]
+5     | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 1 error(s) recovered
+  Errors (1 found):
+    1. Error at position 1: Unexpected token '$', no production for Second (found '$', expected: b) [Recovery: Popped Second from stack (sync token '$' in FOLLOW set)]
+
+Parse Tree:
+Start
+├── First
+│   └── a
+└── Second
+
+
+Parsing: "a b c"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | a b c $                  | Apply Start -> First Second
+2     | $ Second First                | a b c $                  | Apply First -> a
+3     | $ Second a                    | a b c $                  | Match a
+4     | $ Second                      | b c $                    | Apply Second -> b
+5     | $ b                           | b c $                    | Match b
+6     | $                             | c $                      | ERROR: Extra input after parsing complete
+----------------------------------------------------------------------------------------------------
+Result: REJECTED
+  Errors (1 found):
+    1. Error at position -1: Unexpected end of input. Remaining stack: $ (found '$', expected: $) [Recovery: Parsing terminated]
+
+Parse Tree:
+Start
+├── First
+│   └── a
+└── Second
+    └── b
+
+
+Parsing: "b"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | b $                      | Apply Start -> First Second
+2     | $ Second First                | b $                      | Apply First -> epsilon
+3     | $ Second                      | b $                      | Apply Second -> b
+4     | $ b                           | b $                      | Match b
+5     | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED (no errors)
+  No errors detected.
+
+Parse Tree:
+Start
+├── First
+│   └── (epsilon)
+└── Second
+    └── b
+
+
+Parsing: "a b"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | a b $                    | Apply Start -> First Second
+2     | $ Second First                | a b $                    | Apply First -> a
+3     | $ Second a                    | a b $                    | Match a
+4     | $ Second                      | b $                      | Apply Second -> b
+5     | $ b                           | b $                      | Match b
+6     | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED (no errors)
+  No errors detected.
+
+Parse Tree:
+Start
+├── First
+│   └── a
+└── Second
+    └── b
+
+

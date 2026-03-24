@@ -1,0 +1,165 @@
+Parsing: "a"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | a $                      | Apply Start -> Alpha a
+2     | $ a Alpha                     | a $                      | Apply Alpha -> AlphaPrime
+3     | $ a AlphaPrime                | a $                      | Apply AlphaPrime -> a d AlphaPrime
+4     | $ a AlphaPrime d a            | a $                      | Match a
+5     | $ a AlphaPrime d              | $                        | ERROR: Expected 'd' but found '$'
+6     | $ a AlphaPrime                | $                        | ERROR: No entry for M[AlphaPrime][$]
+7     | $ a                           | $                        | ERROR: Expected 'a' but found '$'
+8     | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 3 error(s) recovered
+  Errors (3 found):
+    1. Error at position 1: Expected 'd' but found '$' (found '$', expected: d) [Recovery: Popped 'd' from stack (missing token)]
+    2. Error at position 1: Unexpected token '$', no production for AlphaPrime (found '$', expected: c, a) [Recovery: Popped AlphaPrime from stack (sync token '$' in FOLLOW set)]
+    3. Error at position 1: Expected 'a' but found '$' (found '$', expected: a) [Recovery: Popped 'a' from stack (missing token)]
+
+Parse Tree:
+Start
+├── Alpha
+│   └── AlphaPrime
+│       ├── a
+│       ├── d
+│       └── AlphaPrime
+└── a
+
+
+Parsing: "b"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | b $                      | Apply Start -> Alpha a
+2     | $ a Alpha                     | b $                      | Apply Alpha -> b d AlphaPrime
+3     | $ a AlphaPrime d b            | b $                      | Match b
+4     | $ a AlphaPrime d              | $                        | ERROR: Expected 'd' but found '$'
+5     | $ a AlphaPrime                | $                        | ERROR: No entry for M[AlphaPrime][$]
+6     | $ a                           | $                        | ERROR: Expected 'a' but found '$'
+7     | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 3 error(s) recovered
+  Errors (3 found):
+    1. Error at position 1: Expected 'd' but found '$' (found '$', expected: d) [Recovery: Popped 'd' from stack (missing token)]
+    2. Error at position 1: Unexpected token '$', no production for AlphaPrime (found '$', expected: c, a) [Recovery: Popped AlphaPrime from stack (sync token '$' in FOLLOW set)]
+    3. Error at position 1: Expected 'a' but found '$' (found '$', expected: a) [Recovery: Popped 'a' from stack (missing token)]
+
+Parse Tree:
+Start
+├── Alpha
+│   ├── b
+│   ├── d
+│   └── AlphaPrime
+└── a
+
+
+Parsing: "b d a"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | b d a $                  | Apply Start -> Alpha a
+2     | $ a Alpha                     | b d a $                  | Apply Alpha -> b d AlphaPrime
+3     | $ a AlphaPrime d b            | b d a $                  | Match b
+4     | $ a AlphaPrime d              | d a $                    | Match d
+5     | $ a AlphaPrime                | a $                      | Apply AlphaPrime -> a d AlphaPrime
+6     | $ a AlphaPrime d a            | a $                      | Match a
+7     | $ a AlphaPrime d              | $                        | ERROR: Expected 'd' but found '$'
+8     | $ a AlphaPrime                | $                        | ERROR: No entry for M[AlphaPrime][$]
+9     | $ a                           | $                        | ERROR: Expected 'a' but found '$'
+10    | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 3 error(s) recovered
+  Errors (3 found):
+    1. Error at position 3: Expected 'd' but found '$' (found '$', expected: d) [Recovery: Popped 'd' from stack (missing token)]
+    2. Error at position 3: Unexpected token '$', no production for AlphaPrime (found '$', expected: c, a) [Recovery: Popped AlphaPrime from stack (sync token '$' in FOLLOW set)]
+    3. Error at position 3: Expected 'a' but found '$' (found '$', expected: a) [Recovery: Popped 'a' from stack (missing token)]
+
+Parse Tree:
+Start
+├── Alpha
+│   ├── b
+│   ├── d
+│   └── AlphaPrime
+│       ├── a
+│       ├── d
+│       └── AlphaPrime
+└── a
+
+
+Parsing: "b d c a"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | b d c a $                | Apply Start -> Alpha a
+2     | $ a Alpha                     | b d c a $                | Apply Alpha -> b d AlphaPrime
+3     | $ a AlphaPrime d b            | b d c a $                | Match b
+4     | $ a AlphaPrime d              | d c a $                  | Match d
+5     | $ a AlphaPrime                | c a $                    | Apply AlphaPrime -> c AlphaPrime
+6     | $ a AlphaPrime c              | c a $                    | Match c
+7     | $ a AlphaPrime                | a $                      | Apply AlphaPrime -> a d AlphaPrime
+8     | $ a AlphaPrime d a            | a $                      | Match a
+9     | $ a AlphaPrime d              | $                        | ERROR: Expected 'd' but found '$'
+10    | $ a AlphaPrime                | $                        | ERROR: No entry for M[AlphaPrime][$]
+11    | $ a                           | $                        | ERROR: Expected 'a' but found '$'
+12    | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 3 error(s) recovered
+  Errors (3 found):
+    1. Error at position 4: Expected 'd' but found '$' (found '$', expected: d) [Recovery: Popped 'd' from stack (missing token)]
+    2. Error at position 4: Unexpected token '$', no production for AlphaPrime (found '$', expected: c, a) [Recovery: Popped AlphaPrime from stack (sync token '$' in FOLLOW set)]
+    3. Error at position 4: Expected 'a' but found '$' (found '$', expected: a) [Recovery: Popped 'a' from stack (missing token)]
+
+Parse Tree:
+Start
+├── Alpha
+│   ├── b
+│   ├── d
+│   └── AlphaPrime
+│       ├── c
+│       └── AlphaPrime
+│           ├── a
+│           ├── d
+│           └── AlphaPrime
+└── a
+
+
+Parsing: "b d a d a"
+======================================================================
+Step  | Stack                         | Input                    | Action
+----------------------------------------------------------------------------------------------------
+1     | $ Start                       | b d a d a $              | Apply Start -> Alpha a
+2     | $ a Alpha                     | b d a d a $              | Apply Alpha -> b d AlphaPrime
+3     | $ a AlphaPrime d b            | b d a d a $              | Match b
+4     | $ a AlphaPrime d              | d a d a $                | Match d
+5     | $ a AlphaPrime                | a d a $                  | Apply AlphaPrime -> a d AlphaPrime
+6     | $ a AlphaPrime d a            | a d a $                  | Match a
+7     | $ a AlphaPrime d              | d a $                    | Match d
+8     | $ a AlphaPrime                | a $                      | Apply AlphaPrime -> a d AlphaPrime
+9     | $ a AlphaPrime d a            | a $                      | Match a
+10    | $ a AlphaPrime d              | $                        | ERROR: Expected 'd' but found '$'
+11    | $ a AlphaPrime                | $                        | ERROR: No entry for M[AlphaPrime][$]
+12    | $ a                           | $                        | ERROR: Expected 'a' but found '$'
+13    | $                             | $                        | ACCEPT
+----------------------------------------------------------------------------------------------------
+Result: ACCEPTED with 3 error(s) recovered
+  Errors (3 found):
+    1. Error at position 5: Expected 'd' but found '$' (found '$', expected: d) [Recovery: Popped 'd' from stack (missing token)]
+    2. Error at position 5: Unexpected token '$', no production for AlphaPrime (found '$', expected: c, a) [Recovery: Popped AlphaPrime from stack (sync token '$' in FOLLOW set)]
+    3. Error at position 5: Expected 'a' but found '$' (found '$', expected: a) [Recovery: Popped 'a' from stack (missing token)]
+
+Parse Tree:
+Start
+├── Alpha
+│   ├── b
+│   ├── d
+│   └── AlphaPrime
+│       ├── a
+│       ├── d
+│       └── AlphaPrime
+│           ├── a
+│           ├── d
+│           └── AlphaPrime
+└── a
+
+

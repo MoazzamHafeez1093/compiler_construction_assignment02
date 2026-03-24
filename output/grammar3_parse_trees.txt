@@ -1,0 +1,137 @@
+Parse Trees
+============================================================
+Input: "assign"
+Stmt
+└── assign
+
+------------------------------------------------------------
+Input: "if id relop id then assign"
+Stmt
+├── if
+├── Cond
+│   ├── id
+│   ├── relop
+│   └── id
+├── then
+├── Stmt
+│   └── assign
+└── StmtPrime
+    └── (epsilon)
+
+------------------------------------------------------------
+Input: "if id relop id then assign else assign"
+Stmt
+├── if
+├── Cond
+│   ├── id
+│   ├── relop
+│   └── id
+├── then
+├── Stmt
+│   └── assign
+└── StmtPrime
+    ├── else
+    └── Stmt
+        └── assign
+
+------------------------------------------------------------
+Input: "if id relop id then if id relop id then assign else assign"
+Stmt
+├── if
+├── Cond
+│   ├── id
+│   ├── relop
+│   └── id
+├── then
+├── Stmt
+│   ├── if
+│   ├── Cond
+│   │   ├── id
+│   │   ├── relop
+│   │   └── id
+│   ├── then
+│   ├── Stmt
+│   │   └── assign
+│   └── StmtPrime
+│       ├── else
+│       └── Stmt
+│           └── assign
+└── StmtPrime
+    └── (epsilon)
+
+------------------------------------------------------------
+Input: "if id then assign"
+Stmt
+├── if
+├── Cond
+│   ├── id
+│   ├── relop
+│   └── id
+├── then
+├── Stmt
+│   └── assign
+└── StmtPrime
+    └── (epsilon)
+
+------------------------------------------------------------
+Input: "else assign"
+Stmt
+
+------------------------------------------------------------
+Input: "if id relop id then"
+Stmt
+├── if
+├── Cond
+│   ├── id
+│   ├── relop
+│   └── id
+├── then
+├── Stmt
+└── StmtPrime
+    └── (epsilon)
+
+------------------------------------------------------------
+Input: "if id relop id assign"
+Stmt
+├── if
+├── Cond
+│   ├── id
+│   ├── relop
+│   └── id
+├── then
+├── Stmt
+│   └── assign
+└── StmtPrime
+    └── (epsilon)
+
+------------------------------------------------------------
+Input: "assign"
+Stmt
+└── assign
+
+------------------------------------------------------------
+Input: "if id relop id then if id relop id then assign else assign"
+Stmt
+├── if
+├── Cond
+│   ├── id
+│   ├── relop
+│   └── id
+├── then
+├── Stmt
+│   ├── if
+│   ├── Cond
+│   │   ├── id
+│   │   ├── relop
+│   │   └── id
+│   ├── then
+│   ├── Stmt
+│   │   └── assign
+│   └── StmtPrime
+│       ├── else
+│       └── Stmt
+│           └── assign
+└── StmtPrime
+    └── (epsilon)
+
+------------------------------------------------------------

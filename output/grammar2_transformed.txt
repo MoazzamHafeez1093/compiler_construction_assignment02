@@ -1,0 +1,11 @@
+Transformed Grammar
+------------------------------------------------------------
+Non-Terminals: [Expr, ExprPrime, Term, TermPrime, Factor]
+Terminals: [(, ), id, +, *]
+Start Symbol: Expr
+Productions:
+  Expr -> Term ExprPrime
+  ExprPrime -> + Term ExprPrime | epsilon
+  Term -> Factor TermPrime
+  TermPrime -> * Factor TermPrime | epsilon
+  Factor -> ( Expr ) | id

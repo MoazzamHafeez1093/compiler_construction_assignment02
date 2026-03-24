@@ -1,0 +1,44 @@
+LL(1) Parsing Tables (All Grammars)
+============================================================
+=== LL(1) Table: grammar1 ===
+================================================================================
+               | a                        | b                        | $                        |
+-------------------------------------------------------------------------------------------------
+Start          | Start -> First Second    | Start -> First Second    |                          |
+First          | First -> a               | First -> epsilon         |                          |
+Second         |                          | Second -> b              |                          |
+================================================================================
+LL(1) Verdict: Grammar IS LL(1). No conflicts found.
+
+=== LL(1) Table: grammar2 ===
+================================================================================
+               | (                        | )                        | id                       | +                        | *                        | $                        |
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Expr           | Expr -> Term ExprPrime   |                          | Expr -> Term ExprPrime   |                          |                          |                          |
+ExprPrime      |                          | ExprPrime -> epsilon     |                          | ExprPrime -> + Term ExprPrime|                          | ExprPrime -> epsilon     |
+Term           | Term -> Factor TermPrime |                          | Term -> Factor TermPrime |                          |                          |                          |
+TermPrime      |                          | TermPrime -> epsilon     |                          | TermPrime -> epsilon     | TermPrime -> * Factor TermPrime| TermPrime -> epsilon     |
+Factor         | Factor -> ( Expr )       |                          | Factor -> id             |                          |                          |                          |
+================================================================================
+LL(1) Verdict: Grammar IS LL(1). No conflicts found.
+
+=== LL(1) Table: grammar3 ===
+================================================================================
+               | if                       | then                     | assign                   | id                       | relop                    | else                     | $                        |
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Stmt           | Stmt -> if Cond then Stmt StmtPrime|                          | Stmt -> assign           |                          |                          |                          |                          |
+StmtPrime      |                          |                          |                          |                          |                          | StmtPrime -> else Stmt   | StmtPrime -> epsilon     |
+Cond           |                          |                          |                          | Cond -> id relop id      |                          |                          |                          |
+================================================================================
+LL(1) Verdict: Grammar is NOT LL(1). Conflicts detected.
+
+=== LL(1) Table: grammar4 ===
+================================================================================
+               | a                        | b                        | d                        | c                        | $                        |
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+Start          | Start -> Alpha a         | Start -> Alpha a         |                          | Start -> Alpha a         |                          |
+Alpha          | Alpha -> AlphaPrime      | Alpha -> b d AlphaPrime  |                          | Alpha -> AlphaPrime      |                          |
+AlphaPrime     | AlphaPrime -> a d AlphaPrime|                          |                          | AlphaPrime -> c AlphaPrime|                          |
+================================================================================
+LL(1) Verdict: Grammar is NOT LL(1). Conflicts detected.
+

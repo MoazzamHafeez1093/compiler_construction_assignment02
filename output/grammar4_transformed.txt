@@ -1,0 +1,9 @@
+Transformed Grammar
+------------------------------------------------------------
+Non-Terminals: [Start, Alpha, AlphaPrime]
+Terminals: [a, b, d, c]
+Start Symbol: Start
+Productions:
+  Start -> Alpha a | b
+  Alpha -> b d AlphaPrime | AlphaPrime
+  AlphaPrime -> c AlphaPrime | a d AlphaPrime | epsilon

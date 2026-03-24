@@ -1,0 +1,48 @@
+Grammar Transformations (All Grammars)
+============================================================
+=== grammar1 (after factoring + LRR) ===
+------------------------------------------------------------
+Non-Terminals: [Start, First, Second]
+Terminals: [a, b]
+Start Symbol: Start
+Productions:
+  Start -> First Second
+  First -> a | epsilon
+  Second -> b
+
+
+=== grammar2 (after factoring + LRR) ===
+------------------------------------------------------------
+Non-Terminals: [Expr, ExprPrime, Term, TermPrime, Factor]
+Terminals: [(, ), id, +, *]
+Start Symbol: Expr
+Productions:
+  Expr -> Term ExprPrime
+  ExprPrime -> + Term ExprPrime | epsilon
+  Term -> Factor TermPrime
+  TermPrime -> * Factor TermPrime | epsilon
+  Factor -> ( Expr ) | id
+
+
+=== grammar3 (after factoring + LRR) ===
+------------------------------------------------------------
+Non-Terminals: [Stmt, StmtPrime, Cond]
+Terminals: [if, then, assign, id, relop, else]
+Start Symbol: Stmt
+Productions:
+  Stmt -> if Cond then Stmt StmtPrime | assign
+  StmtPrime -> else Stmt | epsilon
+  Cond -> id relop id
+
+
+=== grammar4 (after factoring + LRR) ===
+------------------------------------------------------------
+Non-Terminals: [Start, Alpha, AlphaPrime]
+Terminals: [a, b, d, c]
+Start Symbol: Start
+Productions:
+  Start -> Alpha a | b
+  Alpha -> b d AlphaPrime | AlphaPrime
+  AlphaPrime -> c AlphaPrime | a d AlphaPrime | epsilon
+
+

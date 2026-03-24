@@ -1,0 +1,9 @@
+Transformed Grammar
+------------------------------------------------------------
+Non-Terminals: [Stmt, StmtPrime, Cond]
+Terminals: [if, then, assign, id, relop, else]
+Start Symbol: Stmt
+Productions:
+  Stmt -> if Cond then Stmt StmtPrime | assign
+  StmtPrime -> else Stmt | epsilon
+  Cond -> id relop id
